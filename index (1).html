@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#15171A" />
+<title>Porra Cemento Aluminio · Mundial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{
+  --graphite:#15171A; --concrete:#1E2126; --concrete2:#23262B; --line:#33373E;
+  --alu:#C7CDD4; --alu-dim:#888F98; --alu-soft:#5B616A;
+  --amber:#FF6A2B; --amber-soft:#FF8B5A; --teal:#39D7C4; --good:#5FD08A; --bad:#E2604F; --gold:#F2C14E;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--graphite);color:var(--alu);
+  font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:
+  radial-gradient(1200px 600px at 80% -10%, rgba(255,106,43,.07), transparent 60%),
+  radial-gradient(900px 500px at -10% 10%, rgba(57,215,196,.05), transparent 55%);
+  background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:'Space Mono',monospace}
+::selection{background:var(--amber);color:#15171A}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 90px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(21,23,26,.86);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brandrow{max-width:780px;margin:0 auto;padding:13px 14px 10px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:9px;flex:none;position:relative;
+  background:linear-gradient(135deg,#3a3f46,#23262b);border:1px solid #474d55;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.logo::before{content:"";position:absolute;inset:7px;border-radius:4px;
+  background:repeating-linear-gradient(45deg,#5b616a 0 3px,#3a3f46 3px 6px);opacity:.65}
+.logo::after{content:"";position:absolute;left:8px;right:8px;bottom:9px;height:3px;border-radius:2px;background:var(--amber)}
+.brandtxt b{font-family:'Oswald';font-weight:700;font-size:19px;letter-spacing:.04em;color:#fff;text-transform:uppercase;display:block;line-height:1}
+.brandtxt span{font-size:11px;color:var(--alu-dim);letter-spacing:.16em;text-transform:uppercase}
+.sync{margin-left:auto;font-size:10px;color:var(--alu-soft);text-align:right;line-height:1.4;flex:none}
+.sync b{color:var(--teal)}
+.sync button{background:none;border:1px solid var(--line);color:var(--alu-dim);border-radius:6px;padding:3px 7px;font-size:10px;margin-top:3px}
+.sync .spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav{max-width:780px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{background:none;border:none;color:var(--alu-dim);padding:10px 12px 12px;font-size:13px;
+  font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.nav button.on{color:#fff;border-bottom-color:var(--amber)}
+
+.live-strip{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(255,106,43,.16),transparent);
+  border:1px solid rgba(255,106,43,.32);border-radius:10px;padding:9px 12px;margin:14px 0 4px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,106,43,.55)}70%{box-shadow:0 0 0 9px rgba(255,106,43,0)}100%{box-shadow:0 0 0 0 rgba(255,106,43,0)}}
+
+.section-h{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
+.section-h h2{font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:15px;color:#fff;margin:0}
+.section-h .meta{font-size:11px;color:var(--alu-soft);letter-spacing:.04em}
+
+.youbar{display:flex;align-items:center;gap:10px;background:var(--concrete);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin:14px 0 2px}
+.youbar label{font-size:11px;color:var(--alu-dim);text-transform:uppercase;letter-spacing:.12em;flex:none}
+.youbar select{flex:1;background:var(--concrete2);color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+
+.board{background:var(--concrete);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:relative}
+.row:last-child{border-bottom:none}
+.row.me{background:linear-gradient(90deg,rgba(255,106,43,.12),transparent)}
+.row.me::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber)}
+.rk{font-family:'Oswald';font-weight:700;font-size:18px;color:var(--alu-dim);text-align:center}
+.rk.top1{color:var(--gold)}.rk.top2{color:#cfd6dd}.rk.top3{color:#cd8b5b}
+.nm{font-weight:600;font-size:15px;color:#fff;display:flex;align-items:center;gap:8px;min-width:0}
+.nm .tag{font-size:10px;background:var(--concrete2);border:1px solid var(--line);color:var(--alu-dim);padding:1px 6px;border-radius:20px;letter-spacing:.06em}
+.pts{font-family:'Space Mono';font-weight:700;font-size:20px;color:#fff;text-align:right;line-height:1}
+.pts small{display:block;font-size:10px;color:var(--alu-soft);font-weight:400;letter-spacing:.04em;margin-top:2px}
+
+.day{margin:16px 0 6px;font-family:'Oswald';text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--alu-dim);display:flex;align-items:center;gap:8px}
+.day .pill{background:var(--concrete2);border:1px solid var(--line);border-radius:20px;padding:1px 8px;font-size:10px;color:var(--alu-soft)}
+.day.today .pill{background:var(--amber);color:#15171A;border-color:var(--amber);font-weight:700}
+.match{background:var(--concrete);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.match .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.match .ph{font-size:10px;color:var(--alu-soft);letter-spacing:.06em;text-transform:uppercase}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:7px}
+.team{display:flex;align-items:center;gap:7px;min-width:0;font-size:14.5px;font-weight:600;color:#fff}
+.team.away{justify-content:flex-end;text-align:right}
+.team .fl{font-size:18px;flex:none}
+.team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score{font-family:'Space Mono';font-weight:700;font-size:17px;color:#fff;background:var(--concrete2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;min-width:54px;text-align:center}
+.score.pend{color:var(--alu-soft);font-weight:400}
+.score.live{border-color:var(--amber);color:var(--amber-soft);box-shadow:0 0 0 1px rgba(255,106,43,.3)}
+.consensus{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--alu-dim);line-height:1.5}
+.consensus b{color:var(--alu)}
+.uniq{color:var(--teal)}
+.mypick{display:inline-block;margin-top:7px;font-size:11px;background:rgba(255,106,43,.12);border:1px solid rgba(255,106,43,.3);color:var(--amber-soft);border-radius:6px;padding:2px 8px;font-family:'Space Mono'}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.filters button{background:var(--concrete);border:1px solid var(--line);color:var(--alu-dim);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}
+.filters button.on{background:var(--alu);color:#15171A;border-color:var(--alu)}
+
+/* group tables */
+.gtable{background:var(--concrete);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.gtable .gh{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--concrete2);border-bottom:1px solid var(--line)}
+.gtable .gh b{font-family:'Oswald';font-size:13px;letter-spacing:.05em;color:#fff;text-transform:uppercase}
+.gtable .gh span{font-size:10px;color:var(--alu-soft)}
+.gt-row{display:grid;grid-template-columns:20px 1fr repeat(5,26px) 30px;gap:4px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.gt-row:last-child{border-bottom:none}
+.gt-row.head{font-size:9px;color:var(--alu-soft);text-transform:uppercase;letter-spacing:.04em;background:rgba(0,0,0,.15)}
+.gt-row .tn{display:flex;align-items:center;gap:6px;color:#fff;font-weight:600;overflow:hidden}
+.gt-row .tn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt-row .c{text-align:center;font-family:'Space Mono';font-size:11px;color:var(--alu-dim)}
+.gt-row .pp{text-align:center;font-family:'Space Mono';font-weight:700;color:#fff}
+.gt-row .pos{text-align:center;font-family:'Oswald';font-weight:700;font-size:12px}
+.q1 .pos{color:var(--good)} .q1{background:linear-gradient(90deg,rgba(95,208,138,.08),transparent)}
+.q3 .pos{color:var(--gold)}
+.qX .pos{color:var(--alu-soft)}
+.qleg{display:flex;gap:14px;font-size:10px;color:var(--alu-soft);margin:2px 2px 14px;flex-wrap:wrap}
+.qleg b{font-weight:600}
+.qleg .g{color:var(--good)}.qleg .y{color:var(--gold)}
+
+/* h2h */
+.h2h-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.h2h-pick select{background:var(--concrete2);color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px;font-weight:600}
+.h2h-tot{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:var(--concrete);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.h2h-tot .n{font-family:'Oswald';font-weight:700;font-size:14px;color:#fff;text-align:center}
+.h2h-tot .v{font-family:'Space Mono';font-weight:700;font-size:30px;text-align:center}
+.h2h-tot .vs{font-size:11px;color:var(--alu-soft)}
+.h2h-row{display:grid;grid-template-columns:1fr 64px 1fr;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:12.5px}
+.h2h-row .mid{text-align:center;font-size:10.5px;color:var(--alu-soft)}
+.h2h-cell{display:flex;align-items:center;gap:6px}
+.h2h-cell.r{justify-content:flex-end}
+.chip{font-family:'Space Mono';font-size:11px;padding:1px 6px;border-radius:5px;background:var(--concrete2);border:1px solid var(--line)}
+.ptbox{font-family:'Space Mono';font-weight:700;font-size:13px;min-width:22px;text-align:center;border-radius:5px;padding:1px 0}
+.ptbox.win{background:rgba(95,208,138,.16);color:var(--good)}
+.ptbox.zero{color:var(--alu-soft)}
+
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--concrete);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .v{font-family:'Space Mono';font-weight:700;font-size:24px;color:#fff}
+.stat .l{font-size:10.5px;color:var(--alu-dim);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.pl-t{font-size:13px;color:#fff;font-weight:600}
+.pl-sub{font-size:10.5px;color:var(--alu-soft);margin-top:2px}
+
+.rules table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 16px}
+.rules th,.rules td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.rules th{background:var(--concrete2);color:var(--alu);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.rules td:first-child{text-align:left;color:#fff}
+.rules p{font-size:13px;line-height:1.6;color:var(--alu-dim)}
+.rules h3{font-family:'Oswald';text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:#fff;margin:18px 0 4px}
+
+.admin-btn{position:fixed;right:16px;bottom:18px;z-index:40;background:var(--amber);color:#15171A;border:none;border-radius:50px;padding:13px 18px;font-weight:700;font-size:13px;box-shadow:var(--shadow);display:flex;align-items:center;gap:7px}
+.modal-bg{position:fixed;inset:0;background:rgba(8,9,11,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--concrete);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:86vh;overflow:auto;padding:16px 16px 28px;box-shadow:var(--shadow)}
+.modal h3{font-family:'Oswald';text-transform:uppercase;letter-spacing:.04em;color:#fff;margin:2px 0 2px;font-size:16px}
+.modal .sub{font-size:12px;color:var(--alu-dim);margin-bottom:12px;line-height:1.5}
+.adm-match{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.adm-match .t{font-size:12.5px;color:#fff}
+.adm-match .t small{color:var(--alu-soft);font-size:10px}
+.adm-match .t .lv{color:var(--amber);font-size:9px;font-weight:700}
+.adm-in{display:flex;gap:4px;align-items:center}
+.adm-in input{width:34px;background:var(--concrete2);border:1px solid var(--line);color:#fff;border-radius:6px;padding:6px 0;text-align:center;font-family:'Space Mono';font-weight:700;font-size:14px}
+.adm-foot{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--concrete);padding-top:10px}
+.adm-foot button{flex:1;border-radius:10px;padding:11px;font-weight:700;font-size:13px;border:1px solid var(--line)}
+.adm-foot .close{background:var(--concrete2);color:var(--alu)}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--alu-soft);cursor:pointer}
+.toggle input{accent-color:var(--amber)}
+
+.foot{margin-top:26px;text-align:center;font-size:11px;color:var(--alu-soft);line-height:1.6}
+.empty{text-align:center;color:var(--alu-soft);font-size:13px;padding:30px 10px}
+.note{background:var(--concrete);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--alu-dim);line-height:1.55;margin:14px 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="porra-data">{"groupName": "Cemento Aluminio", "players": ["GQ10", "Duquesito", "Nachorra", "Aco Riesgo", "Touni", "fernan", "Manuco", "Cerillo", "Alfon", "Apa", "Marconi", "Dobby Sweeney", "Ota"], "groupMatches": [{"code": "A1", "group": "A", "jor": 1, "home": "México", "away": "Sudáfrica", "date": "2026-06-11", "result": {"sign": "1", "gh": 2, "ga": 0}, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 3, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 1}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "A1", "group": "A", "jor": 1, "home": "Corea del Sur", "away": "República Checa", "date": "2026-06-11", "result": {"sign": "1", "gh": 2, "ga": 1}, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "2", "gh": 0, "ga": 1}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "2", "gh": 0, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "B1", "group": "B", "jor": 1, "home": "Canadá", "away": "Bosnia y Herzegovina", "date": "2026-06-12", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 0, "ga": 0}, "Duquesito": {"sign": "1", "gh": 1, "ga": 0}, "Nachorra": {"sign": "X", "gh": 0, "ga": 0}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "1", "gh": 1, "ga": 0}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "B1", "group": "B", "jor": 1, "home": "Catar", "away": "Suiza", "date": "2026-06-13", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 3}, "Nachorra": {"sign": "2", "gh": 0, "ga": 3}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 1}, "fernan": {"sign": "2", "gh": 0, "ga": 2}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "C1", "group": "C", "jor": 1, "home": "Brasil", "away": "Marruecos", "date": "2026-06-13", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "2", "gh": 2, "ga": 3}, "Apa": {"sign": "1", "gh": 3, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 3, "ga": 1}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "C1", "group": "C", "jor": 1, "home": "Haití", "away": "Escocia", "date": "2026-06-13", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 3}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 2}, "fernan": {"sign": "2", "gh": 0, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 1}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "D1", "group": "D", "jor": 1, "home": "Estados Unidos", "away": "Paraguay", "date": "2026-06-12", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "X", "gh": 0, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "D1", "group": "D", "jor": 1, "home": "Australia", "away": "Turquía", "date": "2026-06-13", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "2", "gh": 1, "ga": 3}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 1}, "Touni": {"sign": "2", "gh": 0, "ga": 3}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 1, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "E1", "group": "E", "jor": 1, "home": "Alemania", "away": "Curazao", "date": "2026-06-14", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 5, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 4, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 3, "ga": 0}, "Touni": {"sign": "1", "gh": 6, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 0}, "Cerillo": {"sign": "1", "gh": 3, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 5, "ga": 0}, "Ota": {"sign": "1", "gh": 5, "ga": 0}}}, {"code": "E1", "group": "E", "jor": 1, "home": "Costa de Marfil", "away": "Ecuador", "date": "2026-06-14", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "X", "gh": 1, "ga": 1}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 2, "ga": 2}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "F1", "group": "F", "jor": 1, "home": "Países Bajos", "away": "Japón", "date": "2026-06-14", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 0, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 2, "ga": 2}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 2, "ga": 2}}}, {"code": "F1", "group": "F", "jor": 1, "home": "Suecia", "away": "Túnez", "date": "2026-06-14", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "X", "gh": 0, "ga": 0}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "G1", "group": "G", "jor": 1, "home": "Bélgica", "away": "Egipto", "date": "2026-06-15", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 3, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "1", "gh": 3, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "G1", "group": "G", "jor": 1, "home": "Irán", "away": "Nueva Zelanda", "date": "2026-06-15", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 0, "ga": 0}, "Duquesito": {"sign": "1", "gh": 1, "ga": 0}, "Nachorra": {"sign": "X", "gh": 0, "ga": 0}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "2", "gh": 1, "ga": 2}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "2", "gh": 0, "ga": 1}, "Cerillo": {"sign": "2", "gh": 0, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "H1", "group": "H", "jor": 1, "home": "España", "away": "Cabo Verde", "date": "2026-06-15", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 4, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 4, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 3, "ga": 0}, "Touni": {"sign": "1", "gh": 4, "ga": 0}, "fernan": {"sign": "1", "gh": 4, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 0}, "Cerillo": {"sign": "1", "gh": 5, "ga": 0}, "Alfon": {"sign": "1", "gh": 4, "ga": 0}, "Apa": {"sign": "1", "gh": 3, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 6, "ga": 0}, "Ota": {"sign": "1", "gh": 5, "ga": 0}}}, {"code": "H1", "group": "H", "jor": 1, "home": "Arabia Saudita", "away": "Uruguay", "date": "2026-06-15", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 2}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "2", "gh": 1, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "I1", "group": "I", "jor": 1, "home": "Francia", "away": "Senegal", "date": "2026-06-16", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 1}, "Duquesito": {"sign": "1", "gh": 3, "ga": 1}, "Nachorra": {"sign": "1", "gh": 3, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "2", "gh": 1, "ga": 2}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 1}, "Cerillo": {"sign": "1", "gh": 3, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 1}, "Apa": {"sign": "1", "gh": 3, "ga": 1}, "Marconi": {"sign": "1", "gh": 3, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 3, "ga": 1}, "Ota": {"sign": "1", "gh": 3, "ga": 1}}}, {"code": "I1", "group": "I", "jor": 1, "home": "Irak", "away": "Noruega", "date": "2026-06-16", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 3}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 1, "ga": 3}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 3}, "Ota": {"sign": "2", "gh": 0, "ga": 2}}}, {"code": "J1", "group": "J", "jor": 1, "home": "Argentina", "away": "Argelia", "date": "2026-06-16", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 3, "ga": 1}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 3, "ga": 0}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "1", "gh": 3, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 4, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "J1", "group": "J", "jor": 1, "home": "Austria", "away": "Jordania", "date": "2026-06-16", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "1", "gh": 3, "ga": 0}, "Marconi": {"sign": "1", "gh": 1, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 0, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "K1", "group": "K", "jor": 1, "home": "Portugal", "away": "RD Congo", "date": "2026-06-17", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 3, "ga": 0}, "Touni": {"sign": "1", "gh": 3, "ga": 1}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 0}, "Cerillo": {"sign": "1", "gh": 4, "ga": 1}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 3, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 3, "ga": 0}, "Ota": {"sign": "1", "gh": 5, "ga": 0}}}, {"code": "K1", "group": "K", "jor": 1, "home": "Uzbekistán", "away": "Colombia", "date": "2026-06-17", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "2", "gh": 1, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 2}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 0, "ga": 4}}}, {"code": "L1", "group": "L", "jor": 1, "home": "Inglaterra", "away": "Croacia", "date": "2026-06-17", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "1", "gh": 1, "ga": 0}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 2, "ga": 2}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "L1", "group": "L", "jor": 1, "home": "Ghana", "away": "Panamá", "date": "2026-06-17", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 0, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 1, "ga": 0}, "Touni": {"sign": "X", "gh": 0, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 1, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 1, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "A2", "group": "A", "jor": 2, "home": "República Checa", "away": "Sudáfrica", "date": "2026-06-18", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "1", "gh": 1, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "1", "gh": 1, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 1}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "A2", "group": "A", "jor": 2, "home": "México", "away": "Corea del Sur", "date": "2026-06-18", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "B2", "group": "B", "jor": 2, "home": "Suiza", "away": "Bosnia y Herzegovina", "date": "2026-06-18", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 1, "ga": 0}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "B2", "group": "B", "jor": 2, "home": "Canadá", "away": "Catar", "date": "2026-06-18", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "1", "gh": 3, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 1, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "C2", "group": "C", "jor": 2, "home": "Escocia", "away": "Marruecos", "date": "2026-06-19", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "2", "gh": 1, "ga": 3}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "C2", "group": "C", "jor": 2, "home": "Brasil", "away": "Haití", "date": "2026-06-19", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 5, "ga": 0}, "Duquesito": {"sign": "1", "gh": 4, "ga": 0}, "Nachorra": {"sign": "1", "gh": 5, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 4, "ga": 0}, "Touni": {"sign": "1", "gh": 4, "ga": 0}, "fernan": {"sign": "1", "gh": 4, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 0}, "Cerillo": {"sign": "1", "gh": 4, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 4, "ga": 0}, "Marconi": {"sign": "1", "gh": 3, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 4, "ga": 0}, "Ota": {"sign": "1", "gh": 4, "ga": 0}}}, {"code": "D2", "group": "D", "jor": 2, "home": "Estados Unidos", "away": "Australia", "date": "2026-06-19", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 3, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 0}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "D2", "group": "D", "jor": 2, "home": "Turquía", "away": "Paraguay", "date": "2026-06-19", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 3, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "X", "gh": 2, "ga": 2}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "E2", "group": "E", "jor": 2, "home": "Alemania", "away": "Costa de Marfil", "date": "2026-06-20", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "1", "gh": 3, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 3, "ga": 1}, "Ota": {"sign": "1", "gh": 3, "ga": 1}}}, {"code": "E2", "group": "E", "jor": 2, "home": "Ecuador", "away": "Curazao", "date": "2026-06-20", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 4, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 0}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 3, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "F2", "group": "F", "jor": 2, "home": "Países Bajos", "away": "Suecia", "date": "2026-06-20", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "1", "gh": 3, "ga": 2}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "X", "gh": 2, "ga": 2}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "F2", "group": "F", "jor": 2, "home": "Túnez", "away": "Japón", "date": "2026-06-20", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 1}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 1, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 1}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "G2", "group": "G", "jor": 2, "home": "Bélgica", "away": "Irán", "date": "2026-06-21", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 1}, "Nachorra": {"sign": "1", "gh": 3, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 1}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 3, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "G2", "group": "G", "jor": 2, "home": "Nueva Zelanda", "away": "Egipto", "date": "2026-06-21", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "2", "gh": 1, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 0, "ga": 1}, "Alfon": {"sign": "2", "gh": 0, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "X", "gh": 2, "ga": 2}, "Dobby Sweeney": {"sign": "X", "gh": 0, "ga": 0}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "H2", "group": "H", "jor": 2, "home": "España", "away": "Arabia Saudita", "date": "2026-06-21", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 3, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 3, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 3, "ga": 0}, "Touni": {"sign": "1", "gh": 5, "ga": 0}, "fernan": {"sign": "1", "gh": 1, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 0}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 4, "ga": 0}, "Ota": {"sign": "1", "gh": 3, "ga": 0}}}, {"code": "H2", "group": "H", "jor": 2, "home": "Uruguay", "away": "Cabo Verde", "date": "2026-06-21", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 3, "ga": 0}, "Duquesito": {"sign": "1", "gh": 4, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 1}, "Cerillo": {"sign": "1", "gh": 4, "ga": 1}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 3, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "I2", "group": "I", "jor": 2, "home": "Francia", "away": "Irak", "date": "2026-06-22", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 4, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 3, "ga": 0}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 1}, "Cerillo": {"sign": "1", "gh": 4, "ga": 1}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 3, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 4, "ga": 0}, "Ota": {"sign": "1", "gh": 4, "ga": 1}}}, {"code": "I2", "group": "I", "jor": 2, "home": "Noruega", "away": "Senegal", "date": "2026-06-22", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "1", "gh": 3, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "X", "gh": 2, "ga": 2}, "fernan": {"sign": "X", "gh": 2, "ga": 2}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "2", "gh": 1, "ga": 2}, "Dobby Sweeney": {"sign": "X", "gh": 2, "ga": 2}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "J2", "group": "J", "jor": 2, "home": "Argentina", "away": "Austria", "date": "2026-06-22", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 1}, "Manuco": {"sign": "1", "gh": 3, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "J2", "group": "J", "jor": 2, "home": "Jordania", "away": "Argelia", "date": "2026-06-22", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "2", "gh": 0, "ga": 1}, "Alfon": {"sign": "X", "gh": 1, "ga": 1}, "Apa": {"sign": "2", "gh": 0, "ga": 1}, "Marconi": {"sign": "X", "gh": 0, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "K2", "group": "K", "jor": 2, "home": "Portugal", "away": "Uzbekistán", "date": "2026-06-23", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 3, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 3, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 4, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 0}, "Cerillo": {"sign": "1", "gh": 4, "ga": 0}, "Alfon": {"sign": "1", "gh": 3, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 3, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 3, "ga": 0}}}, {"code": "K2", "group": "K", "jor": 2, "home": "Colombia", "away": "RD Congo", "date": "2026-06-23", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 3, "ga": 0}, "Cerillo": {"sign": "1", "gh": 3, "ga": 1}, "Alfon": {"sign": "1", "gh": 3, "ga": 1}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 1, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 3, "ga": 1}}}, {"code": "L2", "group": "L", "jor": 2, "home": "Inglaterra", "away": "Ghana", "date": "2026-06-23", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 3, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 0}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 0}, "Marconi": {"sign": "1", "gh": 3, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "L2", "group": "L", "jor": 2, "home": "Panamá", "away": "Croacia", "date": "2026-06-23", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 1}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 2}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 3}, "Cerillo": {"sign": "2", "gh": 0, "ga": 1}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 3}, "Marconi": {"sign": "2", "gh": 0, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "A3", "group": "A", "jor": 3, "home": "República Checa", "away": "México", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "2", "gh": 0, "ga": 1}, "fernan": {"sign": "X", "gh": 0, "ga": 0}, "Manuco": {"sign": "X", "gh": 2, "ga": 2}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "X", "gh": 0, "ga": 0}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "A3", "group": "A", "jor": 3, "home": "Sudáfrica", "away": "Corea del Sur", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 1, "ga": 2}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "2", "gh": 0, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 2}, "Ota": {"sign": "2", "gh": 0, "ga": 1}}}, {"code": "B3", "group": "B", "jor": 3, "home": "Suiza", "away": "Canadá", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "X", "gh": 2, "ga": 2}, "Manuco": {"sign": "1", "gh": 2, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 0}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "X", "gh": 2, "ga": 2}}}, {"code": "B3", "group": "B", "jor": 3, "home": "Bosnia y Herzegovina", "away": "Catar", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "X", "gh": 0, "ga": 0}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "C3", "group": "C", "jor": 3, "home": "Escocia", "away": "Brasil", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 0}, "Nachorra": {"sign": "2", "gh": 1, "ga": 3}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 1, "ga": 3}, "Cerillo": {"sign": "2", "gh": 1, "ga": 3}, "Alfon": {"sign": "2", "gh": 0, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 3}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "C3", "group": "C", "jor": 3, "home": "Marruecos", "away": "Haití", "date": "2026-06-24", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 3, "ga": 0}, "Duquesito": {"sign": "1", "gh": 3, "ga": 0}, "Nachorra": {"sign": "1", "gh": 3, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 3, "ga": 0}, "fernan": {"sign": "1", "gh": 3, "ga": 0}, "Manuco": {"sign": "1", "gh": 4, "ga": 1}, "Cerillo": {"sign": "1", "gh": 3, "ga": 0}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 3, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 3, "ga": 1}}}, {"code": "D3", "group": "D", "jor": 3, "home": "Turquía", "away": "Estados Unidos", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 1, "ga": 0}, "fernan": {"sign": "X", "gh": 2, "ga": 2}, "Manuco": {"sign": "1", "gh": 2, "ga": 1}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "X", "gh": 1, "ga": 1}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "X", "gh": 2, "ga": 2}}}, {"code": "D3", "group": "D", "jor": 3, "home": "Paraguay", "away": "Australia", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "X", "gh": 0, "ga": 0}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "1", "gh": 1, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}, {"code": "E3", "group": "E", "jor": 3, "home": "Curazao", "away": "Costa de Marfil", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 3}, "Duquesito": {"sign": "2", "gh": 1, "ga": 3}, "Nachorra": {"sign": "2", "gh": 0, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 3}, "fernan": {"sign": "2", "gh": 0, "ga": 2}, "Manuco": {"sign": "2", "gh": 1, "ga": 3}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "E3", "group": "E", "jor": 3, "home": "Ecuador", "away": "Alemania", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 1, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 1}, "Touni": {"sign": "2", "gh": 1, "ga": 2}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "2", "gh": 1, "ga": 2}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 1, "ga": 3}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 3}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "F3", "group": "F", "jor": 3, "home": "Japón", "away": "Suecia", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "1", "gh": 1, "ga": 0}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "X", "gh": 1, "ga": 1}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "X", "gh": 1, "ga": 1}, "Apa": {"sign": "1", "gh": 2, "ga": 1}, "Marconi": {"sign": "2", "gh": 1, "ga": 3}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 0}}}, {"code": "F3", "group": "F", "jor": 3, "home": "Túnez", "away": "Países Bajos", "date": "2026-06-25", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 0, "ga": 3}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 3}, "fernan": {"sign": "2", "gh": 0, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 3}, "Cerillo": {"sign": "2", "gh": 0, "ga": 3}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 3}, "Marconi": {"sign": "2", "gh": 1, "ga": 3}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "G3", "group": "G", "jor": 3, "home": "Egipto", "away": "Irán", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "1", "gh": 1, "ga": 0}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 1}, "fernan": {"sign": "1", "gh": 2, "ga": 1}, "Manuco": {"sign": "1", "gh": 1, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 0, "ga": 0}, "Ota": {"sign": "X", "gh": 2, "ga": 2}}}, {"code": "G3", "group": "G", "jor": 3, "home": "Nueva Zelanda", "away": "Bélgica", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "2", "gh": 1, "ga": 3}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 3}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 3}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 0, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 3}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 3}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "H3", "group": "H", "jor": 3, "home": "Cabo Verde", "away": "Arabia Saudita", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "X", "gh": 2, "ga": 2}, "Manuco": {"sign": "X", "gh": 1, "ga": 1}, "Cerillo": {"sign": "2", "gh": 1, "ga": 3}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 1, "ga": 2}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "H3", "group": "H", "jor": 3, "home": "Uruguay", "away": "España", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "X", "gh": 2, "ga": 2}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 2}, "Cerillo": {"sign": "2", "gh": 1, "ga": 3}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "X", "gh": 1, "ga": 1}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 3}, "Ota": {"sign": "2", "gh": 1, "ga": 2}}}, {"code": "I3", "group": "I", "jor": 3, "home": "Noruega", "away": "Francia", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "X", "gh": 2, "ga": 2}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 1, "ga": 3}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 1, "ga": 4}, "Cerillo": {"sign": "X", "gh": 2, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 2}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 1}, "Ota": {"sign": "2", "gh": 1, "ga": 3}}}, {"code": "I3", "group": "I", "jor": 3, "home": "Senegal", "away": "Irak", "date": "2026-06-26", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 2, "ga": 0}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "X", "gh": 0, "ga": 0}, "Aco Riesgo": {"sign": "1", "gh": 2, "ga": 0}, "Touni": {"sign": "1", "gh": 3, "ga": 0}, "fernan": {"sign": "1", "gh": 2, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "X", "gh": 1, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 0}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 0}, "Dobby Sweeney": {"sign": "1", "gh": 2, "ga": 0}, "Ota": {"sign": "1", "gh": 3, "ga": 0}}}, {"code": "J3", "group": "J", "jor": 3, "home": "Argelia", "away": "Austria", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "X", "gh": 1, "ga": 1}, "Duquesito": {"sign": "X", "gh": 1, "ga": 1}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "2", "gh": 0, "ga": 1}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 1}, "Cerillo": {"sign": "X", "gh": 2, "ga": 2}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 1}, "Marconi": {"sign": "2", "gh": 1, "ga": 3}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 2}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "J3", "group": "J", "jor": 3, "home": "Jordania", "away": "Argentina", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 3}, "Duquesito": {"sign": "1", "gh": 4, "ga": 0}, "Nachorra": {"sign": "2", "gh": 0, "ga": 3}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 4}, "fernan": {"sign": "2", "gh": 1, "ga": 3}, "Manuco": {"sign": "2", "gh": 0, "ga": 4}, "Cerillo": {"sign": "2", "gh": 0, "ga": 4}, "Alfon": {"sign": "2", "gh": 1, "ga": 3}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "2", "gh": 0, "ga": 4}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 3}, "Ota": {"sign": "2", "gh": 0, "ga": 3}}}, {"code": "K3", "group": "K", "jor": 3, "home": "Colombia", "away": "Portugal", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 1, "ga": 2}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 1}, "Touni": {"sign": "2", "gh": 1, "ga": 3}, "fernan": {"sign": "2", "gh": 1, "ga": 2}, "Manuco": {"sign": "2", "gh": 1, "ga": 3}, "Cerillo": {"sign": "2", "gh": 1, "ga": 2}, "Alfon": {"sign": "2", "gh": 2, "ga": 3}, "Apa": {"sign": "2", "gh": 1, "ga": 3}, "Marconi": {"sign": "2", "gh": 1, "ga": 2}, "Dobby Sweeney": {"sign": "2", "gh": 1, "ga": 2}, "Ota": {"sign": "X", "gh": 2, "ga": 2}}}, {"code": "K3", "group": "K", "jor": 3, "home": "RD Congo", "away": "Uzbekistán", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "1", "gh": 1, "ga": 0}, "Duquesito": {"sign": "2", "gh": 1, "ga": 2}, "Nachorra": {"sign": "X", "gh": 1, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "1", "gh": 2, "ga": 0}, "fernan": {"sign": "X", "gh": 0, "ga": 0}, "Manuco": {"sign": "1", "gh": 2, "ga": 0}, "Cerillo": {"sign": "X", "gh": 0, "ga": 0}, "Alfon": {"sign": "X", "gh": 2, "ga": 2}, "Apa": {"sign": "2", "gh": 0, "ga": 2}, "Marconi": {"sign": "X", "gh": 1, "ga": 1}, "Dobby Sweeney": {"sign": "1", "gh": 1, "ga": 0}, "Ota": {"sign": "X", "gh": 1, "ga": 1}}}, {"code": "L3", "group": "L", "jor": 3, "home": "Panamá", "away": "Inglaterra", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 4}, "Duquesito": {"sign": "2", "gh": 0, "ga": 2}, "Nachorra": {"sign": "2", "gh": 0, "ga": 1}, "Aco Riesgo": {"sign": "2", "gh": 0, "ga": 2}, "Touni": {"sign": "2", "gh": 0, "ga": 4}, "fernan": {"sign": "2", "gh": 0, "ga": 2}, "Manuco": {"sign": "2", "gh": 0, "ga": 4}, "Cerillo": {"sign": "2", "gh": 0, "ga": 2}, "Alfon": {"sign": "2", "gh": 1, "ga": 2}, "Apa": {"sign": "2", "gh": 1, "ga": 3}, "Marconi": {"sign": "2", "gh": 0, "ga": 3}, "Dobby Sweeney": {"sign": "2", "gh": 0, "ga": 2}, "Ota": {"sign": "2", "gh": 0, "ga": 3}}}, {"code": "L3", "group": "L", "jor": 3, "home": "Croacia", "away": "Ghana", "date": "2026-06-27", "result": null, "picks": {"GQ10": {"sign": "2", "gh": 0, "ga": 1}, "Duquesito": {"sign": "1", "gh": 2, "ga": 1}, "Nachorra": {"sign": "1", "gh": 2, "ga": 1}, "Aco Riesgo": {"sign": "X", "gh": 1, "ga": 1}, "Touni": {"sign": "X", "gh": 1, "ga": 1}, "fernan": {"sign": "X", "gh": 2, "ga": 2}, "Manuco": {"sign": "1", "gh": 3, "ga": 1}, "Cerillo": {"sign": "1", "gh": 2, "ga": 1}, "Alfon": {"sign": "1", "gh": 2, "ga": 1}, "Apa": {"sign": "1", "gh": 1, "ga": 0}, "Marconi": {"sign": "1", "gh": 2, "ga": 1}, "Dobby Sweeney": {"sign": "X", "gh": 1, "ga": 1}, "Ota": {"sign": "1", "gh": 2, "ga": 1}}}]}</script>
+<script type="text/babel" data-presets="react">
+const { useState, useMemo, useEffect, useCallback } = React;
+const DATA = JSON.parse(document.getElementById('porra-data').textContent);
+const TODAY = new Date().toISOString().slice(0,10);
+
+const FLAG = {"México":"🇲🇽","Sudáfrica":"🇿🇦","Corea del Sur":"🇰🇷","República Checa":"🇨🇿","Canadá":"🇨🇦","Bosnia y Herzegovina":"🇧🇦","Catar":"🇶🇦","Suiza":"🇨🇭","Brasil":"🇧🇷","Marruecos":"🇲🇦","Haití":"🇭🇹","Escocia":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","Estados Unidos":"🇺🇸","Paraguay":"🇵🇾","Australia":"🇦🇺","Turquía":"🇹🇷","Alemania":"🇩🇪","Curazao":"🇨🇼","Costa de Marfil":"🇨🇮","Ecuador":"🇪🇨","Países Bajos":"🇳🇱","Japón":"🇯🇵","Suecia":"🇸🇪","Túnez":"🇹🇳","Bélgica":"🇧🇪","Egipto":"🇪🇬","Irán":"🇮🇷","Nueva Zelanda":"🇳🇿","España":"🇪🇸","Cabo Verde":"🇨🇻","Arabia Saudita":"🇸🇦","Uruguay":"🇺🇾","Francia":"🇫🇷","Senegal":"🇸🇳","Irak":"🇮🇶","Noruega":"🇳🇴","Argentina":"🇦🇷","Argelia":"🇩🇿","Austria":"🇦🇹","Jordania":"🇯🇴","Portugal":"🇵🇹","RD Congo":"🇨🇩","Uzbekistán":"🇺🇿","Colombia":"🇨🇴","Inglaterra":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","Croacia":"🇭🇷","Ghana":"🇬🇭","Panamá":"🇵🇦"};
+const fl = t => FLAG[t] || "⚽";
+
+// ESPN english -> our spanish
+const ESPN2ES = {"mexico":"México","south africa":"Sudáfrica","south korea":"Corea del Sur","korea republic":"Corea del Sur","czechia":"República Checa","czech republic":"República Checa","canada":"Canadá","bosnia and herzegovina":"Bosnia y Herzegovina","bosnia & herzegovina":"Bosnia y Herzegovina","qatar":"Catar","switzerland":"Suiza","brazil":"Brasil","morocco":"Marruecos","haiti":"Haití","scotland":"Escocia","united states":"Estados Unidos","usa":"Estados Unidos","paraguay":"Paraguay","australia":"Australia","turkey":"Turquía","turkiye":"Turquía","türkiye":"Turquía","germany":"Alemania","curacao":"Curazao","curaçao":"Curazao","ivory coast":"Costa de Marfil","cote divoire":"Costa de Marfil","côte divoire":"Costa de Marfil","ecuador":"Ecuador","netherlands":"Países Bajos","japan":"Japón","sweden":"Suecia","tunisia":"Túnez","belgium":"Bélgica","egypt":"Egipto","iran":"Irán","ir iran":"Irán","new zealand":"Nueva Zelanda","spain":"España","cape verde":"Cabo Verde","cabo verde":"Cabo Verde","saudi arabia":"Arabia Saudita","uruguay":"Uruguay","france":"Francia","senegal":"Senegal","iraq":"Irak","norway":"Noruega","argentina":"Argentina","algeria":"Argelia","austria":"Austria","jordan":"Jordania","portugal":"Portugal","dr congo":"RD Congo","congo dr":"RD Congo","democratic republic of the congo":"RD Congo","uzbekistan":"Uzbekistán","colombia":"Colombia","england":"Inglaterra","croatia":"Croacia","ghana":"Ghana","panama":"Panamá"};
+const norm = s => (s||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,'').trim();
+const ALL_TEAMS = [...new Set(DATA.groupMatches.flatMap(m=>[m.home,m.away]))];
+const NORM2ES = {}; ALL_TEAMS.forEach(t=>NORM2ES[norm(t)]=t);
+Object.entries(ESPN2ES).forEach(([k,v])=>NORM2ES[norm(k)]=v);
+const resolveTeam = name => NORM2ES[norm(name)] || null;
+const pairKey = (a,b)=> [a,b].sort().join("|");
+
+const DOW=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MON=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fdate = iso => { if(!iso) return ""; const d=new Date(iso+"T12:00:00"); return DOW[d.getDay()]+", "+d.getDate()+" de "+MON[d.getMonth()]; };
+
+const sign = (gh,ga)=> gh>ga?'1':gh<ga?'2':'X';
+function matchPts(pick,res){
+  if(!pick||!res) return 0;
+  const rs=sign(res.gh,res.ga), ps=sign(pick.gh,pick.ga);
+  let p=0;
+  if(ps===rs){ p+=1; if((pick.gh-pick.ga)===(res.gh-res.ga)){ p+=2; if(pick.gh===res.gh&&pick.ga===res.ga){ p+=4; } } }
+  return p;
+}
+const isExact=(pick,res)=> pick&&res&&pick.gh===res.gh&&pick.ga===res.ga;
+const scoreStr = p => p ? `${p.gh}-${p.ga}` : null;
+const mkey = (m,i)=> m.code+"#"+i;
+
+// cumulative standings snapshot after each matchday (date) that has results
+function buildSnapshots(matches, players){
+  const dates=[...new Set(matches.filter(m=>m.res).map(m=>m.date))].sort();
+  const cum={}; players.forEach(n=>cum[n]={pts:0,ex:0});
+  const snaps=[];
+  dates.forEach(d=>{
+    matches.filter(m=>m.res&&m.date===d).forEach(m=>{
+      players.forEach(n=>{ cum[n].pts+=matchPts(m.picks[n],m.res); if(isExact(m.picks[n],m.res))cum[n].ex++; });
+    });
+    const rows=players.map(n=>({name:n,pts:cum[n].pts,ex:cum[n].ex}));
+    rows.sort((a,b)=>b.pts-a.pts||b.ex-a.ex||a.name.localeCompare(b.name));
+    rows.forEach((r,i)=>r.rank=i+1);
+    snaps.push({date:d,rows});
+  });
+  return snaps;
+}
+// per-player pick profile + pairwise similarity (identical exact picks)
+function buildInsights(matches, players){
+  const prof={}; players.forEach(n=>prof[n]={goals:0,draws:0,homes:0,aways:0,n:0});
+  players.forEach(n=>{ matches.forEach(m=>{ const p=m.picks[n]; if(!p)return; prof[n].n++; prof[n].goals+=p.gh+p.ga;
+    const s=sign(p.gh,p.ga); if(s==='X')prof[n].draws++; else if(s==='1')prof[n].homes++; else prof[n].aways++; }); });
+  const sim={}; // sim[a][b]=identical pick count
+  players.forEach(a=>{ sim[a]={}; players.forEach(b=>{ if(a===b)return; let c=0;
+    matches.forEach(m=>{ const pa=m.picks[a],pb=m.picks[b]; if(pa&&pb&&pa.gh===pb.gh&&pa.ga===pb.ga)c++; }); sim[a][b]=c; }); });
+  return {prof,sim};
+}
+
+const LS_MANUAL="porra_ca_manual_v2";
+const seedResults = ()=>{ const s={}; DATA.groupMatches.forEach((m,i)=>{ if(m.result) s[mkey(m,i)]={...m.result,live:false}; }); return s; };
+const loadManual = ()=>{ try{ return JSON.parse(localStorage.getItem(LS_MANUAL)||"{}"); }catch(e){ return {}; } };
+
+async function fetchESPN(){
+  const url="https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=20260611-20260719&limit=1000";
+  const r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status);
+  const j=await r.json();
+  const out={};
+  (j.events||[]).forEach(ev=>{
+    const c=ev.competitions&&ev.competitions[0]; if(!c) return;
+    const st=c.status&&c.status.type, state=st&&st.state; if(state==='pre') return;
+    const comps=c.competitors||[]; const H=comps.find(x=>x.homeAway==='home'), A=comps.find(x=>x.homeAway==='away');
+    if(!H||!A) return;
+    const ht=resolveTeam(H.team.displayName||H.team.name), at=resolveTeam(A.team.displayName||A.team.name);
+    if(!ht||!at) return;
+    const gh=parseInt(H.score), ga=parseInt(A.score); if(isNaN(gh)||isNaN(ga)) return;
+    out[pairKey(ht,at)]={home:ht,away:at,gh,ga,live:state==='in'};
+  });
+  return out;
+}
+
+function App(){
+  const [tab,setTab]=useState("clas");
+  const [me,setMe]=useState(()=>localStorage.getItem("porra_me")||"");
+  const [manual,setManual]=useState(loadManual);
+  const [live,setLive]=useState({});
+  const [sync,setSync]=useState({state:"idle",at:null,err:null});
+  const [adminOpen,setAdminOpen]=useState(false);
+  const players=DATA.players;
+  const seed=useMemo(seedResults,[]);
+
+  const doSync=useCallback(async()=>{
+    setSync(s=>({...s,state:"loading"}));
+    try{ const r=await fetchESPN(); setLive(r); setSync({state:"ok",at:new Date(),err:null}); }
+    catch(e){ setSync({state:"err",at:null,err:String(e.message||e)}); }
+  },[]);
+  useEffect(()=>{ doSync(); const id=setInterval(doSync,90000); return ()=>clearInterval(id); },[doSync]);
+  useEffect(()=>{ localStorage.setItem("porra_me",me); },[me]);
+
+  // effective result per fixture: manual > live(by pair) > seed
+  const matches=DATA.groupMatches.map((m,i)=>{
+    const k=mkey(m,i);
+    let res = manual[k] || live[pairKey(m.home,m.away)] || seed[k] || null;
+    if(res && live[pairKey(m.home,m.away)] && !manual[k]){
+      const lv=live[pairKey(m.home,m.away)];
+      // orient live score to fixture home/away
+      res = lv.home===m.home ? {gh:lv.gh,ga:lv.ga,live:lv.live} : {gh:lv.ga,ga:lv.gh,live:lv.live};
+    }
+    return {...m,k,res};
+  });
+  const playedCount=matches.filter(m=>m.res).length;
+  const liveCount=matches.filter(m=>m.res&&m.res.live).length;
+
+  const standings=useMemo(()=>{
+    const rows=players.map(n=>{
+      let pts=0,ex=0,signs=0;
+      matches.forEach(m=>{ if(m.res){ const p=matchPts(m.picks[n],m.res); pts+=p; if(p>0)signs++; if(isExact(m.picks[n],m.res))ex++; } });
+      return {name:n,pts,ex,signs};
+    });
+    rows.sort((a,b)=> b.pts-a.pts || b.ex-a.ex || a.name.localeCompare(b.name));
+    rows.forEach((r,i)=>r.rank=i+1);
+    return rows;
+  },[matches,players]);
+
+  const saveManual=(mObj)=>{ setManual(mObj); localStorage.setItem(LS_MANUAL,JSON.stringify(mObj)); };
+
+  const snaps=useMemo(()=>buildSnapshots(matches,players),[matches,players]);
+  const move=useMemo(()=>{ const mm={}; if(snaps.length>=2){ const cur=snaps[snaps.length-1],prev=snaps[snaps.length-2];
+    players.forEach(n=>{ const c=cur.rows.find(r=>r.name===n).rank,p=prev.rows.find(r=>r.name===n).rank; mm[n]=p-c; }); } return mm; },[snaps,players]);
+  const remaining=matches.filter(m=>!m.res).length;
+
+  return (
+    <div>
+      <header className="top">
+        <div className="brandrow">
+          <div className="logo"></div>
+          <div className="brandtxt"><b>{DATA.groupName}</b><span>Porra · Mundial 2026</span></div>
+          <div className="sync">
+            {sync.state==="loading" && <span><span className="spin">↻</span> sincronizando…</span>}
+            {sync.state==="ok" && <span><b>● en directo</b><br/>ESPN · {sync.at.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</span>}
+            {sync.state==="err" && <span>sin conexión live</span>}
+            <br/><button onClick={doSync}>actualizar</button>
+          </div>
+        </div>
+        <nav className="nav">
+          {[["clas","Clasificación"],["grupos","Grupos"],["partidos","Partidos"],["evol","Evolución"],["h2h","Cara a cara"],["jugador","Jugador"],["stats","Insights"],["reglas","Reglas"]]
+            .map(([k,l])=> <button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{l}</button>)}
+        </nav>
+      </header>
+
+      <div className="wrap">
+        {tab==="clas" && <Clas standings={standings} me={me} setMe={setMe} players={players} played={playedCount} live={liveCount} total={matches.length} syncErr={sync.state==="err"} move={move} remaining={remaining}/>}
+        {tab==="grupos" && <Grupos matches={matches}/>}
+        {tab==="partidos" && <Partidos matches={matches} me={me} players={players}/>}
+        {tab==="evol" && <Evolucion snaps={snaps} players={players} me={me}/>}
+        {tab==="h2h" && <H2H matches={matches} players={players} me={me}/>}
+        {tab==="jugador" && <Jugador matches={matches} players={players} me={me}/>}
+        {tab==="stats" && <Stats matches={matches} players={players} standings={standings}/>}
+        {tab==="reglas" && <Reglas/>}
+        <div className="foot">{players.length} participantes · {matches.length} partidos de grupos<br/>Resultados en directo vía ESPN · puntuación motor oficial matejero.es</div>
+      </div>
+
+      <button className="admin-btn" onClick={()=>setAdminOpen(true)}>⚙︎ Corregir</button>
+      {adminOpen && <Admin matches={matches} manual={manual} onSave={saveManual} onClose={()=>setAdminOpen(false)}/>}
+    </div>
+  );
+}
+
+function Clas({standings,me,setMe,players,played,live,total,syncErr,move,remaining}){
+  const mvEl=(n)=>{ const d=move&&move[n]; if(d===undefined||d===0) return <span style={{color:'var(--alu-soft)',fontFamily:'Space Mono',fontSize:11,marginLeft:6}}>·</span>;
+    return <span style={{color:d>0?'var(--good)':'var(--bad)',fontFamily:'Space Mono',fontSize:11,marginLeft:6}}>{d>0?'▲':'▼'}{Math.abs(d)}</span>; };
+  return (
+    <div>
+      {live>0 &&
+        <div className="live-strip"><span className="dot"></span>
+          <span><b style={{color:'#fff'}}>{live} partido{live>1?'s':''} en juego</b> — clasificación provisional con el marcador actual.</span></div>}
+      <div className="youbar">
+        <label>Yo soy</label>
+        <select value={me} onChange={e=>setMe(e.target.value)}>
+          <option value="">elige tu nombre…</option>
+          {players.map(p=><option key={p} value={p}>{p}</option>)}
+        </select>
+      </div>
+      <div className="section-h"><h2>Clasificación general</h2><span className="meta">{played}/{total} jugados</span></div>
+      <div className="board">
+        {standings.map(r=>(
+          <div key={r.name} className={"row"+(r.name===me?" me":"")}>
+            <div className={"rk"+(r.rank<=3?" top"+r.rank:"")}>{r.rank}</div>
+            <div className="nm"><span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{r.name}</span>{mvEl(r.name)}{r.name===me&&<span className="tag">TÚ</span>}</div>
+            <div className="pts">{r.pts}<small>🎯 {r.ex} · techo {r.pts+remaining*7}</small></div>
+          </div>
+        ))}
+      </div>
+      <div className="note">
+        ▲▼ movimiento desde la última jornada · <b>techo</b> = máximo posible si aciertas todo lo que queda. Los resultados deberían entrar solos desde ESPN; el admin puede corregir con <b>⚙︎ Corregir</b>.
+      </div>
+    </div>
+  );
+}
+
+// ----- group tables computed from results -----
+function computeGroups(matches){
+  const groups={};
+  matches.forEach(m=>{
+    const g=m.group; if(!groups[g]) groups[g]={};
+    [m.home,m.away].forEach(t=>{ if(!groups[g][t]) groups[g][t]={team:t,pj:0,g:0,e:0,p:0,gf:0,gc:0}; });
+    if(m.res){ const a=groups[g][m.home], b=groups[g][m.away];
+      a.pj++; b.pj++; a.gf+=m.res.gh; a.gc+=m.res.ga; b.gf+=m.res.ga; b.gc+=m.res.gh;
+      if(m.res.gh>m.res.ga){a.g++;b.p++;} else if(m.res.gh<m.res.ga){b.g++;a.p++;} else {a.e++;b.e++;}
+    }
+  });
+  const out={};
+  Object.keys(groups).sort().forEach(g=>{
+    const rows=Object.values(groups[g]).map(t=>({...t,pts:t.g*3+t.e,dg:t.gf-t.gc}));
+    rows.sort((x,y)=> y.pts-x.pts || y.dg-x.dg || y.gf-x.gf || x.team.localeCompare(y.team));
+    rows.forEach((r,i)=>r.pos=i+1);
+    out[g]=rows;
+  });
+  return out;
+}
+// 8 best thirds across groups
+function bestThirds(groupsObj){
+  const thirds=Object.values(groupsObj).map(rows=>rows[2]).filter(Boolean);
+  thirds.sort((x,y)=> y.pts-x.pts || y.dg-x.dg || y.gf-x.gf || x.team.localeCompare(y.team));
+  return new Set(thirds.slice(0,8).map(t=>t.team));
+}
+
+function Grupos({matches}){
+  const groups=useMemo(()=>computeGroups(matches),[matches]);
+  const thirds=useMemo(()=>bestThirds(groups),[groups]);
+  return (
+    <div>
+      <div className="section-h"><h2>Tablas de grupo</h2><span className="meta">en directo</span></div>
+      <div className="qleg">
+        <span><b className="g">■</b> 1º y 2º → dieciseisavos</span>
+        <span><b className="y">■</b> 3º → mejor tercero (8 pasan)</span>
+      </div>
+      {Object.keys(groups).map(g=>(
+        <div className="gtable" key={g}>
+          <div className="gh"><b>Grupo {g}</b><span>PTS · DG</span></div>
+          <div className="gt-row head"><div></div><div>Selección</div><div className="c">PJ</div><div className="c">G</div><div className="c">E</div><div className="c">P</div><div className="c">DG</div><div className="pp">Pts</div></div>
+          {groups[g].map(t=>{
+            const cls = t.pos<=2 ? "q1" : (t.pos===3 ? (thirds.has(t.team)?"q1":"q3") : "qX");
+            return (
+              <div className={"gt-row "+cls} key={t.team}>
+                <div className="pos">{t.pos}</div>
+                <div className="tn"><span className="fl" style={{fontSize:15}}>{fl(t.team)}</span><span>{t.team}</span></div>
+                <div className="c">{t.pj}</div><div className="c">{t.g}</div><div className="c">{t.e}</div><div className="c">{t.p}</div>
+                <div className="c">{t.dg>0?"+":""}{t.dg}</div><div className="pp">{t.pts}</div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      <div className="note">Tablas calculadas en tiempo real con los resultados de ESPN. Orden: puntos → diferencia de goles → goles a favor. El enfrentamiento directo de la FIFA se ajusta a mano si hace falta en el desempate final.</div>
+    </div>
+  );
+}
+
+function consensus(m,players){
+  const tally={};
+  players.forEach(n=>{ const s=scoreStr(m.picks[n]); if(s){ (tally[s]=tally[s]||[]).push(n);} });
+  const entries=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
+  return {top:entries[0], uniq:entries.filter(([s,a])=>a.length===1).map(([s,a])=>({who:a[0],s}))};
+}
+function Partidos({matches,me,players}){
+  const [f,setF]=useState("todos");
+  const filtered=matches.filter(m=> f==="todos"?true : f==="pendientes"? !m.res : !!m.res);
+  const byDate={}; filtered.forEach(m=>{ (byDate[m.date]=byDate[m.date]||[]).push(m); });
+  const dates=Object.keys(byDate).sort();
+  return (
+    <div>
+      <div className="section-h"><h2>Partidos y consenso</h2></div>
+      <div className="filters">{[["todos","Todos"],["pendientes","Pendientes"],["jugados","Jugados"]].map(([k,l])=>
+        <button key={k} className={f===k?"on":""} onClick={()=>setF(k)}>{l}</button>)}</div>
+      {dates.length===0 && <div className="empty">No hay partidos en este filtro.</div>}
+      {dates.map(d=>(
+        <div key={d}>
+          <div className={"day"+(d===TODAY?" today":"")}>{fdate(d)}<span className="pill">{d===TODAY?"HOY":byDate[d].length+" part."}</span></div>
+          {byDate[d].map(m=><MatchCard key={m.k} m={m} me={me} players={players}/>)}
+        </div>
+      ))}
+    </div>
+  );
+}
+function MatchCard({m,me,players}){
+  const {top,uniq}=consensus(m,players);
+  const mp=m.picks[me];
+  return (
+    <div className="match">
+      <div className="head"><span className="ph">Grupo {m.group} · J{m.jor}</span>{m.res&&m.res.live && <span className="ph" style={{color:'var(--amber)'}}>● EN VIVO</span>}</div>
+      <div className="teams">
+        <div className="team"><span className="fl">{fl(m.home)}</span><span>{m.home}</span></div>
+        <div className={"score"+(!m.res?" pend":"")+(m.res&&m.res.live?" live":"")}>{m.res? `${m.res.gh}-${m.res.ga}` : "–"}</div>
+        <div className="team away"><span>{m.away}</span><span className="fl">{fl(m.away)}</span></div>
+      </div>
+      <div className="consensus">
+        {top && <span>Más repetido: <b>{top[0]}</b> (×{top[1].length})</span>}
+        {uniq.length>0 && <span> · Picks únicos: <span className="uniq">{uniq.map(u=>`${u.who} (${u.s})`).join(" · ")}</span></span>}
+      </div>
+      {me && mp && <div className="mypick">Tu pick: {scoreStr(mp)} {m.res?`· ${matchPts(mp,m.res)} pts`:""}</div>}
+    </div>
+  );
+}
+
+function H2H({matches,players,me}){
+  const [a,setA]=useState(me||players[0]);
+  const [b,setB]=useState(players[1]!==me?players[1]:players[2]||players[0]);
+  let ta=0,tb=0;
+  const rows=matches.filter(m=>m.res).map(m=>{ const pa=matchPts(m.picks[a],m.res), pb=matchPts(m.picks[b],m.res); ta+=pa; tb+=pb; return {m,pa,pb}; });
+  return (
+    <div>
+      <div className="section-h"><h2>Cara a cara</h2></div>
+      <div className="h2h-pick">
+        <select value={a} onChange={e=>setA(e.target.value)}>{players.map(p=><option key={p}>{p}</option>)}</select>
+        <select value={b} onChange={e=>setB(e.target.value)}>{players.map(p=><option key={p}>{p}</option>)}</select>
+      </div>
+      <div className="h2h-tot">
+        <div><div className="n">{a}</div><div className="v" style={{color: ta>=tb?'var(--good)':'var(--alu-dim)'}}>{ta}</div></div>
+        <div className="vs">PTS</div>
+        <div><div className="n">{b}</div><div className="v" style={{color: tb>=ta?'var(--good)':'var(--alu-dim)'}}>{tb}</div></div>
+      </div>
+      {rows.length===0 && <div className="empty">Aún no hay partidos jugados para comparar.</div>}
+      {rows.map(({m,pa,pb})=>(
+        <div className="h2h-row" key={m.k}>
+          <div className="h2h-cell"><div className={"ptbox "+(pa>0?(pa>=pb?"win":""):"zero")}>{pa}</div><span className="chip">{scoreStr(m.picks[a])||"—"}</span></div>
+          <div className="mid">{fl(m.home)}{fl(m.away)}<br/>{m.res.gh}-{m.res.ga}</div>
+          <div className="h2h-cell r"><span className="chip">{scoreStr(m.picks[b])||"—"}</span><div className={"ptbox "+(pb>0?(pb>=pa?"win":""):"zero")}>{pb}</div></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Jugador({matches,players,me}){
+  const [p,setP]=useState(me||players[0]);
+  useEffect(()=>{ if(me) setP(me); },[me]);
+  const played=matches.filter(m=>m.res);
+  let total=0,ex=0;
+  const detail=played.map(m=>{ const pts=matchPts(m.picks[p],m.res); total+=pts; if(isExact(m.picks[p],m.res))ex++; return {m,pts}; });
+  return (
+    <div>
+      <div className="section-h"><h2>Ficha de jugador</h2></div>
+      <div className="youbar"><label>Jugador</label><select value={p} onChange={e=>setP(e.target.value)}>{players.map(x=><option key={x}>{x}</option>)}</select></div>
+      <div className="statgrid">
+        <div className="stat"><div className="v">{total}</div><div className="l">Puntos</div></div>
+        <div className="stat"><div className="v">{ex}</div><div className="l">Exactos 🎯</div></div>
+        <div className="stat"><div className="v">{played.length}</div><div className="l">Jugados</div></div>
+      </div>
+      <div className="board">
+        {detail.length===0 && <div className="empty">Sin partidos jugados todavía.</div>}
+        {detail.map(({m,pts})=>(
+          <div className="match" key={m.k} style={{display:'grid',gridTemplateColumns:'1fr auto',gap:10,alignItems:'center'}}>
+            <div>
+              <div className="pl-t">{fl(m.home)} {m.home} <span style={{color:'var(--alu-soft)'}}>vs</span> {m.away} {fl(m.away)}</div>
+              <div className="pl-sub">Real {m.res.gh}-{m.res.ga} · Tu pick {scoreStr(m.picks[p])||"—"}{isExact(m.picks[p],m.res)?" · 🎯":""}</div>
+            </div>
+            <div className={"ptbox "+(pts>0?"win":"zero")} style={{fontSize:16,minWidth:34}}>{pts}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Evolucion({snaps,players,me}){
+  const [sel,setSel]=useState(me||players[0]);
+  useEffect(()=>{ if(me)setSel(me); },[me]);
+  if(snaps.length===0) return (<div><div className="section-h"><h2>Evolución</h2></div><div className="empty">Aún no hay jornadas jugadas. La gráfica aparece en cuanto haya resultados.</div></div>);
+  const maxPts=Math.max(1,...snaps[snaps.length-1].rows.map(r=>r.pts));
+  const W=700,H=240,pad=30, n=snaps.length;
+  const x=i=> n===1? W/2 : pad + i*(W-2*pad)/(n-1);
+  const y=p=> H-pad - (p/maxPts)*(H-2*pad);
+  const leader=snaps[snaps.length-1].rows[0].name;
+  const ptsOf=(name)=>snaps.map(s=>s.rows.find(r=>r.name===name).pts);
+  const line=(name)=> ptsOf(name).map((p,i)=>`${x(i)},${y(p)}`).join(" ");
+  const others=players.filter(p=>p!==sel&&p!==leader);
+  const last=snaps[snaps.length-1].rows;
+  return (
+    <div>
+      <div className="section-h"><h2>Evolución</h2><span className="meta">puntos por jornada</span></div>
+      <div className="youbar"><label>Resaltar</label><select value={sel} onChange={e=>setSel(e.target.value)}>{players.map(p=><option key={p}>{p}</option>)}</select></div>
+      <div className="board" style={{padding:'10px 6px'}}>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{width:'100%',height:'auto'}}>
+          {[0,.5,1].map(f=>(<line key={f} x1={pad} x2={W-pad} y1={y(maxPts*f)} y2={y(maxPts*f)} stroke="#33373E" strokeWidth="1"/>))}
+          {[0,.5,1].map(f=>(<text key={'t'+f} x={4} y={y(maxPts*f)+4} fill="#5B616A" fontSize="11" fontFamily="Space Mono">{Math.round(maxPts*f)}</text>))}
+          {others.map(nm=>(<polyline key={nm} points={line(nm)} fill="none" stroke="#3A3F46" strokeWidth="1.5" opacity="0.55"/>))}
+          <polyline points={line(leader)} fill="none" stroke="#F2C14E" strokeWidth="2.5"/>
+          {sel!==leader && <polyline points={line(sel)} fill="none" stroke="#FF6A2B" strokeWidth="3"/>}
+          {ptsOf(sel).map((p,i)=>(<circle key={i} cx={x(i)} cy={y(p)} r="3.5" fill="#FF6A2B"/>))}
+        </svg>
+        <div style={{display:'flex',gap:14,justifyContent:'center',fontSize:11,color:'var(--alu-soft)',paddingBottom:4}}>
+          <span style={{color:'var(--amber)'}}>● {sel}</span><span style={{color:'var(--gold)'}}>● {leader} (líder)</span><span>● resto</span>
+        </div>
+      </div>
+      <div className="section-h"><h2>Jornada a jornada</h2></div>
+      <div className="board">
+        {snaps.slice().reverse().map((s,idx)=>{
+          const realIdx=snaps.length-1-idx; const prev=realIdx>0?snaps[realIdx-1]:null;
+          const top=s.rows[0];
+          return (
+            <div className="row" key={s.date} style={{gridTemplateColumns:'1fr auto'}}>
+              <div className="nm" style={{display:'block'}}>
+                <div style={{fontSize:13}}>{fdate(s.date)}</div>
+                <div style={{fontSize:11,color:'var(--alu-soft)',marginTop:2}}>Líder: {top.name} ({top.pts})</div>
+              </div>
+              <div className="pts" style={{fontSize:14}}>
+                {(() => { const r=s.rows.find(r=>r.name===sel); const pr=prev?prev.rows.find(x=>x.name===sel).rank:null;
+                  const d=pr?pr-r.rank:0; return <span>#{r.rank}<small>{sel} · {r.pts} pts {d>0?'▲'+d:d<0?'▼'+(-d):''}</small></span>; })()}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Stats({matches,players,standings}){
+  const played=matches.filter(m=>m.res);
+  const {prof,sim}=useMemo(()=>buildInsights(matches,players),[matches,players]);
+  const exByP={}, uniqByP={}; players.forEach(n=>{exByP[n]=0;uniqByP[n]=0;});
+  played.forEach(m=>{ players.forEach(n=>{ if(isExact(m.picks[n],m.res))exByP[n]++; });});
+  matches.forEach(m=>{ consensus(m,players).uniq.forEach(u=>uniqByP[u.who]++); });
+  const leader=standings[0];
+  const avg= played.length? (standings.reduce((s,r)=>s+r.pts,0)/players.length).toFixed(1):"0";
+  // insights
+  const byGoals=players.slice().sort((a,b)=>prof[b].goals-prof[a].goals);
+  const byDraws=players.slice().sort((a,b)=>prof[b].draws-prof[a].draws);
+  const byContrarian=Object.entries(uniqByP).sort((a,b)=>b[1]-a[1]);
+  const goleador=byGoals[0], cerrojo=byGoals[byGoals.length-1], empatador=byDraws[0], contrarian=byContrarian[0];
+  const avgG=n=>(prof[n].goals/Math.max(1,prof[n].n)).toFixed(2);
+  const [who,setWho]=useState(players[0]);
+  const simRow=Object.entries(sim[who]||{}).sort((a,b)=>b[1]-a[1]);
+  const gemelo=simRow[0], nemesis=simRow[simRow.length-1];
+  return (
+    <div>
+      <div className="section-h"><h2>Insights del grupo</h2><span className="meta">big data de la porra</span></div>
+      <div className="statgrid">
+        <div className="stat"><div className="v" style={{fontSize:16}}>🔥 {goleador}</div><div className="l">Más goleador · {avgG(goleador)} g/partido</div></div>
+        <div className="stat"><div className="v" style={{fontSize:16}}>🔒 {cerrojo}</div><div className="l">Más cerrojo · {avgG(cerrojo)} g/partido</div></div>
+        <div className="stat"><div className="v" style={{fontSize:16}}>🤝 {empatador}</div><div className="l">Rey del empate · {prof[empatador].draws} X</div></div>
+        <div className="stat"><div className="v" style={{fontSize:16}}>🎲 {contrarian[0]}</div><div className="l">Más contrario · {contrarian[1]} únicos</div></div>
+        <div className="stat"><div className="v" style={{fontSize:16}}>👑 {leader?leader.name:'—'}</div><div className="l">Líder · {leader?leader.pts:0} pts</div></div>
+        <div className="stat"><div className="v">{avg}</div><div className="l">Media del grupo</div></div>
+      </div>
+
+      <div className="section-h"><h2>¿Quién piensa como tú?</h2><span className="meta">pronósticos idénticos</span></div>
+      <div className="youbar"><label>Jugador</label><select value={who} onChange={e=>setWho(e.target.value)}>{players.map(p=><option key={p}>{p}</option>)}</select></div>
+      <div className="statgrid">
+        <div className="stat"><div className="v" style={{fontSize:16}}>👯 {gemelo?gemelo[0]:'—'}</div><div className="l">Tu gemelo · {gemelo?gemelo[1]:0}/{matches.length} iguales</div></div>
+        <div className="stat"><div className="v" style={{fontSize:16}}>🥊 {nemesis?nemesis[0]:'—'}</div><div className="l">Tu opuesto · {nemesis?nemesis[1]:0}/{matches.length} iguales</div></div>
+        <div className="stat"><div className="v">{avgG(who)}</div><div className="l">Tus goles/partido</div></div>
+      </div>
+
+      <div className="section-h"><h2>Ranking de valientes</h2><span className="meta">pronósticos que nadie más puso</span></div>
+      <div className="board">
+        {byContrarian.map(([n,c],i)=>(
+          <div className="row" key={n}><div className="rk">{i+1}</div><div className="nm">{n}</div><div className="pts" style={{fontSize:18}}>{c}<small>únicos</small></div></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Reglas(){
+  const G=[["Fase de grupos","1","2","4","7"],["Dieciseisavos","5","7","11","23"],["Octavos","6","8","12","26"],["Cuartos","12","16","24","52"],["Semifinales","24","32","48","104"],["3º y 4º puesto","48","64","96","208"],["Final","80","100","120","300"]];
+  return (
+    <div className="rules">
+      <div className="section-h"><h2>Puntos y reglas</h2></div>
+      <h3>Puntos por partido</h3>
+      <table><thead><tr><th>Fase</th><th>Signo</th><th>+Dif.</th><th>+Exacto</th><th>Máx</th></tr></thead>
+        <tbody>{G.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table>
+      <p>Los puntos se <b>acumulan</b>: la diferencia solo suma si aciertas el signo, y el exacto lo suma todo. Ej.: pronosticas 2-1 y acaba 2-1 → 1+2+4 = <b>7</b>. Si acaba 3-2 → 3. Si acaba 1-0 → 1.</p>
+      <h3>Equipo clasificado y posiciones</h3>
+      <p>Posición exacta en el grupo (1º–4º): 10 pts/equipo. Clasificación por rondas: 16avos 10, octavos 19, cuartos 20, semis 30, 3º puesto 40, final 50.</p>
+      <h3>Premios finales</h3>
+      <p>🥇 Campeón 100 · 🥈 Subcampeón 80 · 🥉 3º 60 · Bota Oro/Plata/Bronce 90/80/60 · Balón Oro/Plata/Bronce 90/80/60.</p>
+      <div className="note">Esta versión calcula <b>la fase de grupos en directo</b> (partidos y tablas de grupo reales). El scoring de posiciones, eliminatorias y premios se activa al volver a cargar el Excel.</div>
+    </div>
+  );
+}
+
+function Admin({matches,manual,onSave,onClose}){
+  const [draft,setDraft]=useState(()=>{ const d={}; matches.forEach(m=>{ const r=manual[m.k]; d[m.k]={gh:r?String(r.gh):"",ga:r?String(r.ga):""}; }); return d; });
+  const set=(k,f,v)=>setDraft(d=>({...d,[k]:{...d[k],[f]:v}}));
+  function commit(){ const out={}; matches.forEach(m=>{ const v=draft[m.k]; if(v.gh!==""&&v.ga!==""&&!isNaN(+v.gh)&&!isNaN(+v.ga)){ out[m.k]={gh:+v.gh,ga:+v.ga,live:false}; } }); onSave(out); onClose(); }
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>Corregir resultados</h3>
+        <div className="sub">Los marcadores entran solos desde ESPN. Usa esto solo para <b>corregir</b> o adelantar un resultado puntual: lo que metas aquí <b>tiene prioridad</b> sobre el directo. Déjalo vacío para que mande ESPN.</div>
+        {matches.map(m=>(
+          <div className="adm-match" key={m.k}>
+            <div className="t">{fl(m.home)} {m.home} – {m.away} {fl(m.away)}<br/><small>Grupo {m.group} · J{m.jor}</small> {m.res&&m.res.live&&<span className="lv">● EN VIVO {m.res.gh}-{m.res.ga}</span>}</div>
+            <div className="adm-in">
+              <input inputMode="numeric" value={draft[m.k].gh} onChange={e=>set(m.k,'gh',e.target.value.replace(/\D/g,'').slice(0,2))} placeholder="–"/>
+              <span>-</span>
+              <input inputMode="numeric" value={draft[m.k].ga} onChange={e=>set(m.k,'ga',e.target.value.replace(/\D/g,'').slice(0,2))} placeholder="–"/>
+            </div>
+          </div>
+        ))}
+        <div className="adm-foot">
+          <button className="close" onClick={onClose}>Cancelar</button>
+          <button style={{background:'var(--amber)',color:'#15171A',border:'none'}} onClick={commit}>Guardar correcciones</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
